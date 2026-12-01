@@ -1,42 +1,13 @@
-<!DOCTYPE html>
-<html>
-    <head>
-        <title>Portfolio</title>
-        <link rel="preconnect" href="https://fonts.googleapis.com">
-        <link rel="preconnect" href="https://fonts.gstatic.com" crossorigin>
-        <link
-            href="https://fonts.googleapis.com/css2?family=Cinzel:wght@400..900&family=Josefin+Sans:ital,wght@0,100..700;1,100..700&family=Passions+Conflict&display=swap"
-            rel="stylesheet">
-        <meta name="viewport" content="width=device-width,initial-scale=1.0">
-        <!-- jQuery -->
-        <script
-            src="https://ajax.googleapis.com/ajax/libs/jquery/3.7.1/jquery.min.js"></script>
-        <script src="js/sticky.js"></script>
-
-        <!-- AngularJS -->
-        <script
-            src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular.min.js"></script>
-        <script
-            src="https://ajax.googleapis.com/ajax/libs/angularjs/1.6.9/angular-route.js"></script>
-        <!-- Custom CSS and JS -->
-        <link rel="stylesheet" href="style/main.css">
-        <script src="js/main.js"></script>
-    </head>
-    <body ng-app="myApp">
-        <div id="navbar-wrapper">
-            <div id="site-navbar">
-                <a class="nav-item" style="margin: 0;" href="#/!"
-                    id="title" onclick="updateNavbar(0);">Chloé's Portfolio</a>
-            </div>
-            <div id="utility-navbar">
-                <a class="nav-item uhl" style="--color: var(--navhc);"
-                    href="#!projects" onclick="updateNavbar(1);">Coding
-                    Projects</a>
-                <a class="nav-item uhl" style="--color: var(--navhc);"
-                    href="#!photography"
-                    onclick="updateNavbar(2);">Photography</a>
-            </div>
-        </div>
-        <div ng-view></div>
-    </body>
+<!doctype html>
+<html lang="en">
+  <head>
+    <meta charset="UTF-8" />
+    <link rel="icon" type="image/svg+xml" href="/favicon.svg" />
+    <meta name="viewport" content="width=device-width, initial-scale=1.0" />
+    <title>website</title>
+  </head>
+  <body>
+    <div id="root"></div>
+    <script type="module" src="/src/main.jsx"></script>
+  </body>
 </html>
