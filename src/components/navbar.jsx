@@ -3,17 +3,17 @@ import { useState } from "react";
 import {
     NavigationRail,
     NavigationRailItem,
-    NavigationBar,
-    NavigationBarItem,
     IconButton,
 } from "material/react";
 import { navigationItems } from "../assets/data";
-import { lightModeIcon, darkModeIcon } from "../assets/icons";
+import {
+    lightModeIcon,
+    darkModeIcon,
+    menuIcon,
+    closeIcon,
+} from "../assets/icons";
 
-const desktopPos = { bottom: "24px", left: "20px" }; // centered in an 80px rail
-const mobilePos = { top: "16px", right: "16px" };    // clear of the bottom bar
-
-function ThemeModeButton({style}) {
+function ThemeModeButton() {
     const [dark, setDark] = useState(() => getMode() === "dark");
     return (
         <IconButton
@@ -28,22 +28,19 @@ function ThemeModeButton({style}) {
             icon={darkModeIcon}
             selectedIcon={lightModeIcon}
             ariaLabel={dark ? "Switch to light mode" : "Switch to dark mode"}
-            style={{
-                position: "fixed",
-                zIndex: 100,
-                ...style,
-            }}
+            className="theme-mode-button"
         />
     );
 }
 
-function DesktopNavBar() {
-    const [value, setValue] = useState("home");
+function NavigationRailItems({ value, onChange }) {
     return (
         <NavigationRail
             value={value}
-            onChange={(event) => setValue(event.detail.value)}
+            onChange={onChange}
             expandedWidth={320}
+            ariaLabel="Primary navigation"
+            noToggle
         >
             {navigationItems.map((item) => (
                 <NavigationRailItem
@@ -58,33 +55,76 @@ function DesktopNavBar() {
     );
 }
 
-function MobileNavBar() {
-    const [value, setValue] = useState("home");
+function MobileNavBar({ value, onChange }) {
+    const [open, setOpen] = useState(false);
+
     return (
-        <NavigationBar
-            value={value}
-            onChange={(event) => setValue(event.detail.value)}
-        >
-            {navigationItems.map((item) => (
-                <NavigationBarItem
-                    value={item.id}
-                    icon={item.icon}
-                    key={item.id}
-                >
-                    {item.title}
-                </NavigationBarItem>
-            ))}
-        </NavigationBar>
+        <>
+            <IconButton
+                variant="tonal"
+                icon={menuIcon}
+                ariaLabel="Open navigation"
+                aria-expanded={open}
+                className="mobile-nav-toggle"
+                onClick={() => setOpen(true)}
+            />
+            <NavigationRail
+                className="mobile-navigation-rail"
+                layout="modal"
+                expanded={open}
+                value={value}
+                onChange={(event) => {
+                    onChange(event);
+                    setOpen(false);
+                }}
+                onCollapse={() => setOpen(false)}
+                expandedWidth={320}
+                noToggle
+                header={
+                    <div className="mobile-rail-header">
+                        <IconButton
+                            variant="tonal"
+                            icon={closeIcon}
+                            ariaLabel="Close navigation"
+                            className="mobile-rail-close"
+                            onClick={() => setOpen(false)}
+                        />
+                    </div>
+                }
+                ariaLabel="Primary navigation"
+            >
+                {navigationItems.map((item) => (
+                    <NavigationRailItem
+                        value={item.id}
+                        icon={item.icon}
+                        key={item.id}
+                    >
+                        {item.title}
+                    </NavigationRailItem>
+                ))}
+            </NavigationRail>
+        </>
     );
 }
 
 export function Navigation() {
     const isDesktop = useIsDesktop();
+    const [value, setValue] = useState("home");
 
     return (
         <div className="navbar">
-            {isDesktop ? <DesktopNavBar /> : <MobileNavBar />}
-            <ThemeModeButton style={isDesktop ? desktopPos : mobilePos}/>
+            {isDesktop ? (
+                <NavigationRailItems
+                    value={value}
+                    onChange={(event) => setValue(event.detail.value)}
+                />
+            ) : (
+                <MobileNavBar
+                    value={value}
+                    onChange={(event) => setValue(event.detail.value)}
+                />
+            )}
+            <ThemeModeButton />
         </div>
     );
 }

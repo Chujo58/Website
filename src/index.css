@@ -2,7 +2,7 @@
 @import "./styles/carousel.css";
 
 :root {
-  /* --text: #6b6375;
+    /* --text: #6b6375;
   --text-h: #08060d;
   --bg: #fff;
   --border: #e5e4e7;
@@ -14,7 +14,7 @@
   --shadow:
     rgba(0, 0, 0, 0.1) 0 10px 15px -3px, rgba(0, 0, 0, 0.05) 0 4px 6px -2px; */
 
-  /* --sans: 'Google Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
+    /* --sans: 'Google Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
   --heading: 'Google Sans', system-ui, 'Segoe UI', Roboto, sans-serif;
   --mono: 'Google Sans', ui-monospace, Consolas, monospace;
 
@@ -28,38 +28,102 @@
   -webkit-font-smoothing: antialiased;
   -moz-osx-font-smoothing: grayscale; */
 
-  @media (max-width: 1024px) {
-    font-size: 16px;
-    .app-layout {
-      flex-direction: column;
+    @media (max-width: 1024px) {
+        font-size: 16px;
     }
-
-    .navbar {
-      /* flex-direction: row; */
-    }
-  }
 }
 
 body {
-  margin: 0;
+    margin: 0;
 }
 
 .app-layout {
-  display: flex;
-  flex-direction: row;
-  min-height: 100vh;
+    display: flex;
+    flex-direction: row;
+    min-height: 100vh;
 }
 
 .main-content {
-  flex: 1;
-  min-width: 0;
+    flex: 1;
+    min-width: 0;
 }
 
 .navbar {
-  display: flex;
-  flex-direction: column;
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    flex-shrink: 0;
 }
 
+.theme-mode-button {
+    z-index: 100;
+    margin-top: auto;
+    margin-bottom: 24px;
+}
+
+.mobile-nav-toggle {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .app-layout {
+        flex-direction: column;
+    }
+
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        min-height: 56px;
+        height: 56px;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-nav-toggle {
+        display: block;
+        position: fixed;
+        top: 8px;
+        left: 12px;
+        z-index: 101;
+    }
+
+    .mobile-rail-header {
+        height: 48px;
+    }
+
+    .mobile-rail-close {
+        position: fixed;
+        top: 8px;
+        left: 12px;
+        z-index: 1;
+    }
+
+    .mobile-navigation-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        overflow: visible;
+    }
+
+    .theme-mode-button {
+        position: fixed;
+        top: 8px;
+        right: 12px;
+        margin: 0;
+        z-index: 101;
+    }
+
+    .main-content {
+        padding-top: 56px;
+    }
+}
 
 /* @media (prefers-color-scheme: dark) {
   :root {
