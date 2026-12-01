@@ -1,4 +1,4 @@
-import {homeIcon, codeProjectIcon} from "./icons"
+import { icons } from "./icons"
 import treeImg from "./photography/DSC_4698 - Version Web.jpg";
 import moonImg from "./photography/Lune_CP 211119 (6) - Version Web.jpg";
 import snowImg from "./photography/winter_web.png";
@@ -13,6 +13,7 @@ export const homeHeroSlides = [
 // const codeProjectIcon = <span class="material-symbols-outlined">folder_code</span>;
 
 export const navigationItems = [
-    { id: "home", icon: homeIcon , title: "Home" },
-    { id: "projects", icon: codeProjectIcon, title: "Projects" }
+    { id: "home", icon: icons.home , title: "Home" },
+    { id: "projects", icon: icons.codeProject, title: "Projects" },
+    { id: "photos", icon: icons.camera, title: "Photos" }
 ];

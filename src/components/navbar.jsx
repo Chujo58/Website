@@ -7,10 +7,7 @@ import {
 } from "material/react";
 import { navigationItems } from "../assets/data";
 import {
-    lightModeIcon,
-    darkModeIcon,
-    menuIcon,
-    closeIcon,
+    icons
 } from "../assets/icons";
 
 function ThemeModeButton() {
@@ -25,8 +22,8 @@ function ThemeModeButton() {
                 setDark(isDark);
                 setMode(isDark ? "dark" : "light");
             }}
-            icon={darkModeIcon}
-            selectedIcon={lightModeIcon}
+            icon={icons.darkMode.outlined}
+            selectedIcon={icons.lightMode.outlined}
             ariaLabel={dark ? "Switch to light mode" : "Switch to dark mode"}
             className="theme-mode-button"
         />
@@ -45,7 +42,8 @@ function NavigationRailItems({ value, onChange }) {
             {navigationItems.map((item) => (
                 <NavigationRailItem
                     value={item.id}
-                    icon={item.icon}
+                    icon={item.icon.outlined}
+                    selectedIcon={item.icon.filled}
                     key={item.id}
                 >
                     {item.title}
@@ -62,7 +60,7 @@ function MobileNavBar({ value, onChange }) {
         <>
             <IconButton
                 variant="tonal"
-                icon={menuIcon}
+                icon={icons.menu.outlined}
                 ariaLabel="Open navigation"
                 aria-expanded={open}
                 className="mobile-nav-toggle"
@@ -84,7 +82,7 @@ function MobileNavBar({ value, onChange }) {
                     <div className="mobile-rail-header">
                         <IconButton
                             variant="tonal"
-                            icon={closeIcon}
+                            icon={icons.close.outlined}
                             ariaLabel="Close navigation"
                             className="mobile-rail-close"
                             onClick={() => setOpen(false)}
@@ -96,7 +94,8 @@ function MobileNavBar({ value, onChange }) {
                 {navigationItems.map((item) => (
                     <NavigationRailItem
                         value={item.id}
-                        icon={item.icon}
+                        icon={item.icon.outlined}
+                        selectedIcon={item.icon.filled}
                         key={item.id}
                     >
                         {item.title}
