@@ -1,16 +1,7 @@
 import { useEffect, useRef, useState } from "react";
 import { Carousel, CarouselItem } from "material/react";
 import { applyImageTheme } from "../theme";
-
-import treeImg from "../assets/photography/DSC_4698 - Version Web.jpg";
-import moonImg from "../assets/photography/Lune_CP 211119 (6) - Version Web.jpg";
-import snowImg from "../assets/photography/winter_web.png";
-
-const slides = [
-  { id: "moon", src: moonImg, title: "Full Moon" },
-  { id: "tree", src: treeImg, title: "Tree & Leaves" },
-  { id: "snow", src: snowImg, title: "Snow Path" },
-];
+import { homeHeroSlides } from "../assets/data";
 
 // Tiny copy of the photo: a color seed doesn't need full resolution
 async function smallImage(src, size = 128) {
@@ -34,11 +25,11 @@ function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const smallImgs = useRef({});
 
-  const active = slides[Number(activeSlide)] ?? slides[0];
+  const active = homeHeroSlides[Number(activeSlide)] ?? homeHeroSlides[0];
 
   // Prepare the small copies once, off the critical path
   useEffect(() => {
-    slides.forEach(async (s) => {
+    homeHeroSlides.forEach(async (s) => {
       smallImgs.current[s.id] = await smallImage(s.src);
     });
   }, []);
@@ -65,8 +56,8 @@ function HeroCarousel() {
         style={{ height: "100%" }}
         variant="hero"
       >
-        {slides.map((slide) => (
-          <CarouselItem key={slide.id} src={slide.src} alt={slide.title}>
+        {homeHeroSlides.map((slide) => (
+          <CarouselItem key={slide.id} src={slide.src} aria-label={slide.title}>
             {slide.title}
           </CarouselItem>
         ))}
