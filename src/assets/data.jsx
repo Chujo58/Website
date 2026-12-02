@@ -48,3 +48,5 @@ export const routes = [
     { path: "/projects", rootObject: <ProjectsPage/>, navId: "projects" },
     { path: "/photos", rootObject: <PhotosPage/>, navId: "photos" },
 ];
+
+export const loaderTimeout = 1500;

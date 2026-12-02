@@ -1,4 +1,5 @@
 import { LoadingIndicator } from "material/react";
+import "../styles/loader.css";
 
 export default function Loader({ visible }) {
     return (
