@@ -5,7 +5,7 @@ import { useLocation, useNavigationType } from "react-router";
 import { icons } from "../assets/icons";
 import { setMode, useThemeMode } from "../theme";
 import { getLavaState, setLavaMode } from "./lavaMode";
-import "./SiteOptions.css";
+import "../styles/SiteOptions.css";
 
 // Read the Navigation API (Chromium only). Returns null when unsupported.
 function readNativeHistory() {

@@ -1,14 +1,10 @@
 import { useIsDesktop, useThemeMode, setMode } from "../theme";
 import { useState } from "react";
-import {
-    NavigationRail,
-    NavigationRailItem,
-    IconButton,
-} from "material/react";
-import { navigationItems } from "../assets/data";
-import {
-    icons
-} from "../assets/icons";
+import { NavigationRail, NavigationRailItem, IconButton } from "material/react";
+import { useLocation, useNavigate } from "react-router";
+import { navigationItems, routes } from "../assets/data";
+import { icons } from "../assets/icons";
+import "../styles/navbar.css";
 
 function ThemeModeButton() {
     const dark = useThemeMode() === "dark";
@@ -108,20 +104,25 @@ function MobileNavBar({ value, onChange }) {
 
 export function Navigation() {
     const isDesktop = useIsDesktop();
-    const [value, setValue] = useState("home");
+    const location = useLocation();
+    const navigate = useNavigate();
+    const value =
+        routes.find((route) => route.path === location.pathname)?.navId ?? "";
+
+    function handleNavigationChange(event) {
+        const route = routes.find((item) => item.navId === event.detail.value);
+        if (route) navigate(route.path);
+    }
 
     return (
         <div className="navbar">
             {isDesktop ? (
                 <NavigationRailItems
                     value={value}
-                    onChange={(event) => setValue(event.detail.value)}
+                    onChange={handleNavigationChange}
                 />
             ) : (
-                <MobileNavBar
-                    value={value}
-                    onChange={(event) => setValue(event.detail.value)}
-                />
+                <MobileNavBar value={value} onChange={handleNavigationChange} />
             )}
             <ThemeModeButton />
         </div>

@@ -1,7 +1,7 @@
 import { Routes, Route } from "react-router";
 import { Navigation } from "./components/Navigation.jsx";
-import HomePage from "./pages/home.jsx"
 import ContextMenu from "./components/SiteOptions.jsx";
+import { routes } from "./assets/data.jsx";
 
 export function App() {
     return (
@@ -10,7 +10,9 @@ export function App() {
             <ContextMenu />
             <main className="main-content">
                 <Routes>
-                    <Route path="/" element={<HomePage />} />
+                    {routes.map((route) => (
+                        <Route path={route.path} element={route.rootObject}/>
+                    ))}
                 </Routes>
             </main>
         </div>

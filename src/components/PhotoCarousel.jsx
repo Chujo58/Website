@@ -1,3 +1,4 @@
+import "../styles/carousel.css";
 import { useEffect, useRef, useState } from "react";
 import { Carousel, CarouselItem } from "material/react";
 import { applyImageTheme } from "../theme";
@@ -21,7 +22,7 @@ async function smallImage(src, size = 128) {
   return small;
 }
 
-function HeroCarousel() {
+export function HeroCarousel() {
   const [activeSlide, setActiveSlide] = useState(0);
   const smallImgs = useRef({});
 
@@ -63,14 +64,3 @@ function HeroCarousel() {
     </div>
   );
 }
-
-function HomePage() {
-  return (
-    // Header with name and some details about me
-    <HeroCarousel/>
-    // Button to go to photos' page
-    // List of the projects in Cards.
-  )
-}
-
-export default HomePage;
