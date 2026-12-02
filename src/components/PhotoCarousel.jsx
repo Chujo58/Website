@@ -1,8 +1,10 @@
 import "../styles/carousel.css";
-import { useEffect, useRef, useState } from "react";
+
 import { Carousel, CarouselItem } from "material/react";
-import { applyImageTheme } from "../theme";
+import { useEffect, useRef, useState } from "react";
+
 import { homeHeroSlides } from "../assets/data";
+import { applyImageTheme } from "../theme";
 
 // Tiny copy of the photo: a color seed doesn't need full resolution
 async function smallImage(src, size = 128) {
@@ -33,7 +35,7 @@ export function DynamicCarousel({slides}) {
     slides.forEach(async (s) => {
         smallImgs.current[s.id] = await smallImage(s.src);
     });
-    }, []);
+    }, [slides]);
 
     // Theme after the slide has settled
     useEffect(() => {

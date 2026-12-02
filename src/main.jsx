@@ -1,12 +1,14 @@
 import "material/styles/base";
 import "material/styles/typography";
+import "./index.css";
+
 import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
-import "./index.css";
+
+import { App } from "./App.jsx";
+import { startLavaShapes } from "./assets/lava-shapes.js";
 import { initThemeMode } from "./theme";
 import { initLavaMode } from "./utils/lavaMode.js";
-import { startLavaShapes } from "./assets/lava-shapes.js";
-import { App } from "./App.jsx";
 
 initThemeMode();
 initLavaMode();

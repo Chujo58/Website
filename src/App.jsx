@@ -1,36 +1,38 @@
-import { useEffect, useLayoutEffect, useState } from "react";
-import { Routes, Route, useLocation } from "react-router";
+import { useEffect, useState } from "react";
+import { Route, Routes, useLocation } from "react-router";
+
+import { routes } from "./assets/data.jsx";
+import { loaderTimeout } from "./assets/data.jsx";
+import Loader from "./components/Loader";
 import { Navigation } from "./components/Navigation.jsx";
 import ContextMenu from "./components/SiteOptions.jsx";
-import { routes } from "./assets/data.jsx";
-import Loader from "./components/Loader";
-import { loaderTimeout } from "./assets/data.jsx";
+
+function RouteLoader({ pageReady }) {
+    const [timeoutElapsed, setTimeoutElapsed] = useState(false);
+
+    useEffect(() => {
+        if (!pageReady) return;
+        const t = setTimeout(() => setTimeoutElapsed(true), loaderTimeout);
+        return () => clearTimeout(t);
+    }, [pageReady]);
+
+    return <Loader visible={!pageReady || !timeoutElapsed} />;
+}
 
 export function App() {
-    const [loading, setLoading] = useState(true);
+    const [pageReady, setPageReady] = useState(document.readyState === "complete");
     const { pathname } = useLocation();
 
     // Initial page load: wait for assets (fonts, images) to finish
     useEffect(() => {
-        const done = () => setTimeout(() => setLoading(false), loaderTimeout);
-        if (document.readyState === "complete") {
-            done();
-        } else {
-            window.addEventListener("load", done);
-            return () => window.removeEventListener("load", done);
-        }
+        const markPageReady = () => setPageReady(true);
+        window.addEventListener("load", markPageReady, { once: true });
+        return () => window.removeEventListener("load", markPageReady);
     }, []);
-
-    // Route changes: show the loader again, then hide it
-    useLayoutEffect(() => {
-        setLoading(true);
-        const t = setTimeout(() => setLoading(false), loaderTimeout);
-        return () => clearTimeout(t);
-    }, [pathname]);
 
     return (
         <div className="app-layout">
-            <Loader visible={loading} />
+            <RouteLoader key={pathname} pageReady={pageReady} />
             <Navigation />
             <ContextMenu />
             <main className="main-content">

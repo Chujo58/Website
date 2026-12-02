@@ -1,10 +1,12 @@
-import { useIsDesktop, useThemeMode, setMode } from "../theme";
+import "../styles/navbar.css";
+
+import { IconButton,NavigationRail, NavigationRailItem } from "material/react";
 import { useState } from "react";
-import { NavigationRail, NavigationRailItem, IconButton } from "material/react";
 import { useLocation, useNavigate } from "react-router";
+
 import { navigationItems, routes } from "../assets/data";
 import { icons } from "../assets/icons";
-import "../styles/navbar.css";
+import { setMode,useIsDesktop, useThemeMode } from "../theme";
 
 function ThemeModeButton() {
     const dark = useThemeMode() === "dark";

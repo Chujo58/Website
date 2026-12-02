@@ -3,8 +3,8 @@
 // Background shapes that drift like caelestia's dashboard media tab, and merge and morph like
 // Kiite's lava lamp. Each shape is a signed distance field (computed once, stored in a texture);
 // same-color shapes are combined with a smooth minimum, and a morph blends two fields.
-import { SHAPES } from "./shape-paths.js";
 import { getMode } from "../theme.jsx";
+import { SHAPES } from "./shape-paths.js";
 
 // Shape pool, from caelestia's media tab.
 const POOL = ["Circle", "Cookie4Sided", "Cookie6Sided", "Cookie7Sided", "Cookie9Sided", "Cookie12Sided", "Sunny",

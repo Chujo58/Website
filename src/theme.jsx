@@ -1,6 +1,6 @@
-import { useState, useEffect } from "react";
-import { createScheme, applyScheme } from "material/theme";
+import { applyScheme,createScheme } from "material/theme";
 import { sourceColorFromImage } from "material/theme/image";
+import { useEffect,useState } from "react";
 
 // Dark mode flipper
 const KEY = "theme-mode";

@@ -1,8 +1,8 @@
 import { icons } from "./icons";
+import catPortraitImg from "./photography/DSC_0198_Web.png";
 import treeImg from "./photography/DSC_4698 - Version Web.jpg";
 import moonImg from "./photography/Lune_CP 211119 (6) - Version Web.jpg";
 import snowImg from "./photography/winter_web.png";
-import catPortraitImg from "./photography/DSC_0198_Web.png";
 
 export const photosCarousel = [
     {
@@ -40,8 +40,8 @@ export const navigationItems = [
 ];
 
 import HomePage from "../pages/Home.jsx";
-import ProjectsPage from "../pages/Projects.jsx";
 import PhotosPage from "../pages/Photos.jsx";
+import ProjectsPage from "../pages/Projects.jsx";
 
 export const routes = [
     { path: "/", rootObject: <HomePage/>, navId: "home" },
