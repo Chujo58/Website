@@ -49,7 +49,7 @@ function HeroCarousel() {
   }, [active]);
 
   return (
-    <div style={{ position: "relative", height: "500px" }}>
+    <div style={{ position: "relative", height: "700px" }}>
       <Carousel
         onChange={(e) => setActiveSlide(e.detail.value)}
         ariaLabel="Pictures taken on D70s"
@@ -64,4 +64,13 @@ function HeroCarousel() {
   );
 }
 
-export default HeroCarousel;
+function HomePage() {
+  return (
+    // Header with name and some details about me
+    <HeroCarousel/>
+    // Button to go to photos' page
+    // List of the projects in Cards.
+  )
+}
+
+export default HomePage;

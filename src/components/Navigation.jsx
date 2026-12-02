@@ -1,4 +1,4 @@
-import { useIsDesktop, getMode, setMode } from "../theme";
+import { useIsDesktop, useThemeMode, setMode } from "../theme";
 import { useState } from "react";
 import {
     NavigationRail,
@@ -11,7 +11,7 @@ import {
 } from "../assets/icons";
 
 function ThemeModeButton() {
-    const [dark, setDark] = useState(() => getMode() === "dark");
+    const dark = useThemeMode() === "dark";
     return (
         <IconButton
             variant="tonal"
@@ -19,7 +19,6 @@ function ThemeModeButton() {
             selected={dark}
             onChange={(e) => {
                 const isDark = e.detail.selected;
-                setDark(isDark);
                 setMode(isDark ? "dark" : "light");
             }}
             icon={icons.darkMode.outlined}

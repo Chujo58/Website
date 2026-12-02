@@ -6,6 +6,7 @@ import { sourceColorFromImage } from "material/theme/image";
 const KEY = "theme-mode";
 const root = document.documentElement;
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
+const THEME_MODE_CHANGE_EVENT = "theme-mode-change";
 
 let currentSeed = null;
 
@@ -22,11 +23,14 @@ export function getMode() {
 }
 
 export function setMode(mode) {
-    document.documentElement.dataset.themeMode = mode;
+    root.dataset.themeMode = mode;
     try {
-        localStorage.setItem("theme-mode", mode);
-    } catch {}
+        localStorage.setItem(KEY, mode);
+    } catch {
+        // Applying the mode still works when storage is unavailable.
+    }
     applyCurrentScheme();
+    root.dispatchEvent(new Event(THEME_MODE_CHANGE_EVENT));
 }
 
 // Call once at startup, before React renders
@@ -35,8 +39,10 @@ export function initThemeMode() {
 
     // Follow the OS only while the user hasn't picked a mode themselves
     systemDark.addEventListener("change", () => {
-        if (!saved())
+        if (!saved()) {
             root.dataset.themeMode = systemDark.matches ? "dark" : "light";
+            root.dispatchEvent(new Event(THEME_MODE_CHANGE_EVENT));
+        }
     });
 }
 
@@ -48,6 +54,21 @@ export async function applyImageTheme(image) {
 function applyCurrentScheme() {
     if (currentSeed == null) return;
     applyScheme(createScheme(currentSeed, {mode: getMode()}));
+}
+
+export function useThemeMode() {
+    const [mode, setCurrentMode] = useState(getMode);
+
+    useEffect(() => {
+        function syncMode() {
+            setCurrentMode(getMode());
+        }
+
+        root.addEventListener(THEME_MODE_CHANGE_EVENT, syncMode);
+        return () => root.removeEventListener(THEME_MODE_CHANGE_EVENT, syncMode);
+    }, []);
+
+    return mode;
 }
 
 export function useIsDesktop(breakpoint = 1024) {

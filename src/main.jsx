@@ -4,10 +4,12 @@ import { createRoot } from "react-dom/client";
 import { BrowserRouter } from "react-router";
 import "./index.css";
 import { initThemeMode } from "./theme";
+import { initLavaMode } from "./components/lavaMode.js";
 import { startLavaShapes } from "./assets/lava-shapes.js";
 import { App } from "./App.jsx";
 
 initThemeMode();
+initLavaMode();
 const lava = document.getElementById("lava");
 const startLava = () => {
     try {
