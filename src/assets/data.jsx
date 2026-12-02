@@ -13,7 +13,7 @@ export const photosCarousel = [
         id: "moon",
         src: moonImg,
         title: "Full Moon",
-        description: "Moon picture taken with a 300mm lens at f/11 on D70s",
+        description: "The Moon, shining bright",
     },
     {
         id: "tree",
@@ -25,13 +25,13 @@ export const photosCarousel = [
         id: "snow",
         src: snowImg,
         title: "Snow Path",
-        description: "Sunset and snow taken on Samsung S8 phone",
+        description: "Sunset and snow",
     },
     {
         id: "portraitCat",
         src: catPortraitImg,
         title: "Yuli",
-        description: "My cat posing, taken with 50mm lens at f/2 on Z5",
+        description: "My cat posing",
         yoff: '45%',
     },
     {

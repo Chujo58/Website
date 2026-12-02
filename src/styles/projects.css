@@ -1,0 +1,65 @@
+.project-page-header {
+    display: flex;
+    gap: 1rem;
+    align-items: stretch;
+}
+
+.project-page-header > m-card:first-child {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.project-page-header > m-card:nth-child(2) {
+    flex: 0 1 36%;
+    min-width: 0;
+}
+
+.project-page-header > m-card:nth-child(2) img[slot="media"] {
+    display: block;
+    width: 100%;
+    height: auto;
+}
+
+.project-page-header > m-card::part(card) {
+    height: 100%;
+}
+
+.project-page-header > m-card::part(header-title){
+    font-size: clamp(2.25rem, 5vw, 6rem);
+    line-height: 1.1;
+    white-space: normal;
+    overflow-wrap: anywhere;
+}
+
+.project-page-header > m-card::part(header-subtitle) {
+    font-size: 1.35rem;
+    line-height: 2rem;
+}
+
+.project-page-header > m-card::part(content) {
+    font-size: 1.25rem;
+    line-height: 2rem;
+}
+
+.project-page-header > m-card:first-child::part(header) {
+    margin-top: auto;
+}
+
+.project-page-header > m-card:first-child::part(content) {
+    flex: 0 0 auto;
+}
+
+@media (max-width: 767px) {
+    .project-page-header {
+        flex-direction: column;
+    }
+
+    .project-page-header > m-card:first-child,
+    .project-page-header > m-card:nth-child(2) {
+        flex: auto;
+    }
+
+    .project-page-header > m-card::part(header-title) {
+        font-size: clamp(2rem, 9vw, 3rem);
+    }
+}
