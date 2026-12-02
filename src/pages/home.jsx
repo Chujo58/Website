@@ -54,12 +54,10 @@ function HeroCarousel() {
         onChange={(e) => setActiveSlide(e.detail.value)}
         ariaLabel="Pictures taken on D70s"
         style={{ height: "100%" }}
-        variant="hero"
+        variant="hero-center"
       >
         {homeHeroSlides.map((slide) => (
-          <CarouselItem key={slide.id} src={slide.src} aria-label={slide.title}>
-            {slide.title}
-          </CarouselItem>
+          <CarouselItem key={slide.id} src={slide.src} aria-label={slide.title} title={slide.title} description={slide.description}/>
         ))}
       </Carousel>
     </div>
