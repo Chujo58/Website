@@ -1,4 +1,4 @@
-export default [
+export const loadingMessages = [
   "Reticulating splines...",
   "Generating witty dialog...",
   "Swapping time and space...",
