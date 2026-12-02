@@ -22,45 +22,51 @@ async function smallImage(src, size = 128) {
   return small;
 }
 
-export function HeroCarousel() {
-  const [activeSlide, setActiveSlide] = useState(0);
-  const smallImgs = useRef({});
+function DynamicCarousel({slides}) {
+    const [activeSlide, setActiveSlide] = useState(0);
+    const smallImgs = useRef({});
+    
+    const active = slides[Number(activeSlide)] ?? slides[0];
 
-  const active = homeHeroSlides[Number(activeSlide)] ?? homeHeroSlides[0];
-
-  // Prepare the small copies once, off the critical path
-  useEffect(() => {
-    homeHeroSlides.forEach(async (s) => {
-      smallImgs.current[s.id] = await smallImage(s.src);
+    // Prepare the small copies once, off the critical path
+    useEffect(() => {
+    slides.forEach(async (s) => {
+        smallImgs.current[s.id] = await smallImage(s.src);
     });
-  }, []);
+    }, []);
 
-  // Theme after the slide has settled
-  useEffect(() => {
+    // Theme after the slide has settled
+    useEffect(() => {
     const timer = setTimeout(async () => {
-      try {
+        try {
         const img = smallImgs.current[active.id] ?? (await smallImage(active.src));
         await applyImageTheme(img);
-      } catch (err) {
+        } catch (err) {
         console.error("Theme failed:", err);
-      }
+        }
     }, 500); // roughly the slide animation length; tune to taste
 
     return () => clearTimeout(timer); // cancelled if you swipe again quickly
-  }, [active]);
+    }, [active]);
 
-  return (
+    return (
     <div style={{ position: "relative", height: "700px" }}>
-      <Carousel
+        <Carousel
         onChange={(e) => setActiveSlide(e.detail.value)}
         ariaLabel="Pictures taken on D70s"
         style={{ height: "100%" }}
         variant="hero-center"
-      >
-        {homeHeroSlides.map((slide) => (
-          <CarouselItem key={slide.id} src={slide.src} aria-label={slide.title} title={slide.title} description={slide.description}/>
+        >
+        {slides.map((slide) => (
+            <CarouselItem key={slide.id} src={slide.src} aria-label={slide.title} title={slide.title} description={slide.description}/>
         ))}
-      </Carousel>
+        </Carousel>
     </div>
-  );
+    );
+}
+
+export function HeroCarousel() {
+  return (
+    <DynamicCarousel slides={homeHeroSlides}/>
+  )
 }
