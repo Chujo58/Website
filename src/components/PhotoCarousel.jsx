@@ -22,7 +22,7 @@ async function smallImage(src, size = 128) {
   return small;
 }
 
-function DynamicCarousel({slides}) {
+export function DynamicCarousel({slides}) {
     const [activeSlide, setActiveSlide] = useState(0);
     const smallImgs = useRef({});
     
