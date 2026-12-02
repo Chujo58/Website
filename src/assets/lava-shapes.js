@@ -9,7 +9,7 @@ import { SHAPES } from "./shape-paths.js";
 const POOL = ["Circle", "Cookie4Sided", "Cookie6Sided", "Cookie7Sided", "Cookie9Sided", "Cookie12Sided", "Sunny",
   "VerySunny", "SoftBurst", "Pentagon", "Gem", "Arch", "Arrow", "Pill", "Triangle", "Fan", "Oval"];
 // Color and opacity per layer. Shapes only merge with shapes in the same layer.
-const LAYERS = [["--primary-container", 0.24], ["--secondary-container", 0.22], ["--tertiary-container", 0.22]];
+const LAYERS = [["--mtrl-sys-color-primary-container", 0.24], ["--mtrl-sys-color-secondary-container", 0.22], ["--mtrl-sys-color-tertiary-container", 0.22]];
 const MAX_BLOBS = 48;
 const CELL = 64;          // field resolution per shape
 const DOMAIN = 2;         // a cell covers [-0.5, 1.5] of the shape's unit box, for room to merge
@@ -163,10 +163,7 @@ export function startLavaShapes(canvas) {
   gl.uniform1i(U.atlas, 0);
   gl.uniform1f(U.cols, cols);
   gl.uniform1f(U.k, MERGE);
-  // The shader has four layer slots; unused ones stay transparent.
   const colors = new Float32Array(16);
-  LAYERS.forEach(([v, a], i) => colors.set([...cssColor(v), a], i * 4));
-  gl.uniform4fv(U.color, colors);
   gl.enable(gl.BLEND);
   gl.blendFunc(gl.ONE, gl.ONE_MINUS_SRC_ALPHA);
 
@@ -260,8 +257,26 @@ export function startLavaShapes(canvas) {
     gl.drawArrays(gl.TRIANGLE_STRIP, 0, 4);
   }
 
+  function refreshColors() {
+    colors.fill(0);
+    LAYERS.forEach(([v, a], i) => colors.set([...cssColor(v), a], i * 4));
+    gl.useProgram(prog);
+    gl.uniform4fv(U.color, colors);
+  }
+
+  const reducedMotion = matchMedia("(prefers-reduced-motion: reduce)").matches;
+  refreshColors();
+  const colorObserver = new MutationObserver(() => {
+    refreshColors();
+    if (reducedMotion) draw();
+  });
+  colorObserver.observe(document.documentElement, {
+    attributes: true,
+    attributeFilter: ["style"],
+  });
+
   canvas.classList.add("ready");
-  if (matchMedia("(prefers-reduced-motion: reduce)").matches) {
+  if (reducedMotion) {
     draw();
     addEventListener("resize", draw);
     return;

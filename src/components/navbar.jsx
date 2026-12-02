@@ -68,7 +68,7 @@ function MobileNavBar({ value, onChange }) {
                 onClick={() => setOpen(true)}
             />
             <NavigationRail
-                className="mobile-navigation-rail navigation-bar"
+                className="mobile-navigation-rail"
                 layout="modal"
                 expanded={open}
                 value={value}
