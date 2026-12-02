@@ -1,3 +1,5 @@
+import { Github,MaterialDesign } from '@thesvg/react';
+
 import { icons } from "./icons";
 import dsc_0074 from "./photography/DSC_0074_web.jpg"
 import catPortraitImg from "./photography/DSC_0198_Web.png";
@@ -5,8 +7,6 @@ import dsc_1423 from "./photography/DSC_1423_web.jpg"
 import treeImg from "./photography/DSC_4698 - Version Web.jpg";
 import moonImg from "./photography/Lune_CP 211119 (6) - Version Web.jpg";
 import snowImg from "./photography/winter_web.png";
-
-import { MaterialDesign, Github } from '@thesvg/react';
 
 export const photosCarousel = [
     {

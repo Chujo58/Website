@@ -1,4 +1,4 @@
-import { useState, useEffect } from 'react';
+import { useEffect,useState } from 'react';
 
 const ZoomWrapper = ({ targetWidth = 1440, minZoom = 50, maxZoom = 150, children }) => {
   const [zoomLevel, setZoomLevel] = useState(100);

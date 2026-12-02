@@ -4,15 +4,38 @@ import { useEffect,useState } from "react";
 
 // Dark mode flipper
 const KEY = "theme-mode";
+const IMAGE_THEME_SEED_KEY = "theme-image-seed";
+const IMAGE_THEME_ID_KEY = "theme-image-id";
+const DEFAULT_SEED = "#6750A4";
 const root = document.documentElement;
 const systemDark = matchMedia("(prefers-color-scheme: dark)");
 const THEME_MODE_CHANGE_EVENT = "theme-mode-change";
+export const IMAGE_THEME_CHANGE_EVENT = "image-theme-change";
 
-let currentSeed = null;
+let currentSeed = DEFAULT_SEED;
+const themeImageCache = new Map();
 
 function saved() {
     try {
         return localStorage.getItem(KEY); // "light" | "dark" | null
+    } catch {
+        return null;
+    }
+}
+
+function savedImageSeed() {
+    try {
+        const seed = localStorage.getItem(IMAGE_THEME_SEED_KEY);
+        return /^#[\da-f]{6}$/i.test(seed ?? "") ? seed : null;
+    } catch {
+        return null;
+    }
+}
+
+export function getSelectedImageThemeId() {
+    if (!savedImageSeed()) return null;
+    try {
+        return localStorage.getItem(IMAGE_THEME_ID_KEY);
     } catch {
         return null;
     }
@@ -36,6 +59,11 @@ export function setMode(mode) {
 // Call once at startup, before React renders
 export function initThemeMode() {
     root.dataset.themeMode = saved() ?? (systemDark.matches ? "dark" : "light");
+    const imageSeed = savedImageSeed();
+    if (imageSeed) {
+        currentSeed = imageSeed;
+    }
+    applyCurrentScheme();
 
     // Follow the OS only while the user hasn't picked a mode themselves
     systemDark.addEventListener("change", () => {
@@ -46,13 +74,68 @@ export function initThemeMode() {
     });
 }
 
-export async function applyImageTheme(image) {
-    currentSeed = await sourceColorFromImage(image);
+export async function applyImageTheme(image, id, isCurrent = () => true) {
+    const seed = await sourceColorFromImage(image);
+    if (!isCurrent()) return;
+    currentSeed = seed;
+    saveImageTheme(seed, id);
     applyCurrentScheme();
+    window.dispatchEvent(
+        new CustomEvent(IMAGE_THEME_CHANGE_EVENT, { detail: { id } }),
+    );
+}
+
+export async function selectImageTheme(image, id) {
+    const seed = await sourceColorFromImage(image);
+    currentSeed = seed;
+    saveImageTheme(seed, id);
+    applyCurrentScheme();
+    window.dispatchEvent(
+        new CustomEvent(IMAGE_THEME_CHANGE_EVENT, { detail: { id } }),
+    );
+}
+
+function saveImageTheme(seed, id) {
+    const argb = seed.toInt() >>> 0;
+    try {
+        localStorage.setItem(
+            IMAGE_THEME_SEED_KEY,
+            `#${argb.toString(16).slice(-6)}`,
+        );
+        localStorage.setItem(IMAGE_THEME_ID_KEY, id);
+    } catch {
+        // The selected theme still applies when storage is unavailable.
+    }
+}
+
+export function createThemeImage(src, size = 128) {
+    const key = `${src}:${size}`;
+    if (!themeImageCache.has(key)) {
+        const imagePromise = (async () => {
+            const image = new Image();
+            image.src = src;
+            await image.decode();
+
+            const scale = size / Math.max(image.naturalWidth, image.naturalHeight);
+            const canvas = document.createElement("canvas");
+            canvas.width = Math.round(image.naturalWidth * scale);
+            canvas.height = Math.round(image.naturalHeight * scale);
+            const context = canvas.getContext("2d");
+            if (!context) throw new Error("Could not create theme image canvas");
+            context.drawImage(image, 0, 0, canvas.width, canvas.height);
+
+            const smallImage = new Image();
+            smallImage.src = canvas.toDataURL();
+            await smallImage.decode();
+            return smallImage;
+        })();
+        themeImageCache.set(key, imagePromise);
+        imagePromise.catch(() => themeImageCache.delete(key));
+    }
+    return themeImageCache.get(key);
 }
 
 function applyCurrentScheme() {
-    if (currentSeed == null) return;
     applyScheme(createScheme(currentSeed, {mode: getMode()}));
 }
 
