@@ -1,23 +1,72 @@
 import { useCallback, useEffect, useLayoutEffect, useRef, useState } from "react";
 import { IconButton, Switch } from "material/react";
+import { useLocation, useNavigationType } from "react-router";
 
 import { icons } from "../assets/icons";
 import { setMode, useThemeMode } from "../theme";
 import { getLavaState, setLavaMode } from "./lavaMode";
 import "./SiteOptions.css";
 
+// Read the Navigation API (Chromium only). Returns null when unsupported.
+function readNativeHistory() {
+    const navigation = window.navigation;
+    return navigation
+        ? {
+              canGoBack: navigation.canGoBack,
+              canGoForward: navigation.canGoForward,
+          }
+        : null;
+}
+
 export default function ContextMenu() {
     const [visible, setVisible] = useState(false);
     const [pos, setPos] = useState({ x: 0, y: 0 });
+    const location = useLocation();
+    const navigationType = useNavigationType();
+    const navigation = window.navigation;
+    const historyIndex = window.history.state?.idx;
+    const currentHistoryIndex = Number.isInteger(historyIndex) ? historyIndex : 0;
+    const [nativeHistoryAvailability, setNativeHistoryAvailability] =
+        useState(readNativeHistory);
+    const [historyRange, setHistoryRange] = useState(() => ({
+        locationKey: location.key,
+        max: currentHistoryIndex,
+    }));
     const darkMode = useThemeMode() === "dark";
     const [lavaEnabled, setLavaEnabled] = useState(getLavaState);
     const menuRef = useRef(null);
 
+    useEffect(() => {
+        if (!navigation) return;
+
+        function syncHistoryAvailability() {
+            setNativeHistoryAvailability(readNativeHistory());
+        }
+
+        navigation.addEventListener("currententrychange", syncHistoryAvailability);
+        return () =>
+            navigation.removeEventListener(
+                "currententrychange",
+                syncHistoryAvailability,
+            );
+    }, [navigation]);
+
     const openMenu = useCallback((x, y) => {
         setPos({ x, y });
         setLavaEnabled(getLavaState());
+        // Read fresh values every time the menu opens so they are never stale.
+        setNativeHistoryAvailability(readNativeHistory());
         setVisible(true);
     }, []);
+
+    let maxHistoryIndex = historyRange.max;
+    if (historyRange.locationKey !== location.key) {
+        maxHistoryIndex =
+            navigationType === "PUSH"
+                ? currentHistoryIndex
+                : Math.max(historyRange.max, currentHistoryIndex);
+        setHistoryRange({ locationKey: location.key, max: maxHistoryIndex });
+    }
 
     useEffect(() => {
         function handleContextMenu(event) {
@@ -84,6 +133,12 @@ export default function ContextMenu() {
         window.location.reload();
     }
 
+    const canGoBack =
+        nativeHistoryAvailability?.canGoBack ?? currentHistoryIndex > 0;
+    const canGoForward =
+        nativeHistoryAvailability?.canGoForward ??
+        currentHistoryIndex < maxHistoryIndex;
+
     return (
         <>
             {visible && (
@@ -100,15 +155,21 @@ export default function ContextMenu() {
                         role="group"
                         aria-label="Page actions"
                     >
+                        {/* key forces a remount so the variant is re-read if the
+                            underlying web component only reads it on mount */}
                         <IconButton
-                            variant="tonal"
+                            key={`back-${canGoBack}`}
+                            variant={canGoBack ? "filled" : "tonal"}
+                            disabled={!canGoBack}
                             icon={icons.back.outlined}
                             ariaLabel="Back"
                             title="Back"
                             onClick={doBack}
                         />
                         <IconButton
-                            variant="tonal"
+                            key={`forward-${canGoForward}`}
+                            variant={canGoForward ? "filled" : "tonal"}
+                            disabled={!canGoForward}
                             icon={icons.forward.outlined}
                             ariaLabel="Forward"
                             title="Forward"
@@ -150,4 +211,3 @@ export default function ContextMenu() {
         </>
     );
 }
-
