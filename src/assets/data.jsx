@@ -74,7 +74,7 @@ export const footerLeftLinks = [
     { id: "credits", path: "/credits", name: "Credits" }
 ]
 export const footerRightLinks = [
-    { id: "m3", path: "m3.material.io", name: "Material Design 3", newTab: true, logo: <MaterialDesign/> },
-    { id: "github", path: "github.com", name: "GitHub", newTab: true, logo: <Github variant="mono"/> }
+    { id: "m3", path: "https://m3.material.io", name: "Material Design 3", newTab: true, logo: <MaterialDesign/> },
+    { id: "github", path: "https://github.com/Chujo58/chujo58.github.io", name: "GitHub", newTab: true, logo: <Github variant="mono"/> }
 ]
 // export const footerText = "";
