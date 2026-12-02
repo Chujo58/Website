@@ -38,6 +38,7 @@ function NavigationRailItems({ value, onChange }) {
             expandedWidth={320}
             ariaLabel="Primary navigation"
             noToggle
+            className="navigation-bar"
         >
             {navigationItems.map((item) => (
                 <NavigationRailItem
@@ -67,7 +68,7 @@ function MobileNavBar({ value, onChange }) {
                 onClick={() => setOpen(true)}
             />
             <NavigationRail
-                className="mobile-navigation-rail"
+                className="mobile-navigation-rail navigation-bar"
                 layout="modal"
                 expanded={open}
                 value={value}
