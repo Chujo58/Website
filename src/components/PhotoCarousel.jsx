@@ -27,6 +27,7 @@ async function smallImage(src, size = 128) {
 export function DynamicCarousel({slides}) {
     const [activeSlide, setActiveSlide] = useState(0);
     const smallImgs = useRef({});
+    const carouselRef = useRef(null);
     
     const active = slides[Number(activeSlide)] ?? slides[0];
 
@@ -35,6 +36,26 @@ export function DynamicCarousel({slides}) {
     slides.forEach(async (s) => {
         smallImgs.current[s.id] = await smallImage(s.src);
     });
+    }, [slides]);
+
+    // For each of the slides we need to change the styling of the underlying img.
+    useEffect(() => {
+    const shadowRoot = carouselRef.current?.shadowRoot;
+    if (!shadowRoot) return;
+
+    const updateImagePositions = () => {
+        shadowRoot.querySelectorAll('[part~="image"]').forEach((image, index) => {
+            const yoff = slides[index]?.yoff;
+            if (yoff) image.style.setProperty("--yoff", yoff);
+            else image.style.removeProperty("--yoff");
+        });
+    };
+
+    updateImagePositions();
+    const observer = new MutationObserver(updateImagePositions);
+    observer.observe(shadowRoot, { childList: true, subtree: true });
+
+    return () => observer.disconnect();
     }, [slides]);
 
     // Theme after the slide has settled
@@ -54,6 +75,7 @@ export function DynamicCarousel({slides}) {
     return (
     <div style={{ position: "relative", height: "700px" }}>
         <Carousel
+        ref={carouselRef}
         onChange={(e) => setActiveSlide(e.detail.value)}
         ariaLabel="Pictures taken on D70s"
         style={{ height: "100%" }}

@@ -1,5 +1,4 @@
-import "material/styles/base";
-import "material/styles/typography";
+import "material/styles"
 import "./index.css";
 
 import { createRoot } from "react-dom/client";

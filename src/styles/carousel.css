@@ -2,3 +2,7 @@
     --mtrl-ref-typeface-brand: "Google Sans";
     --mtrl-ref-typeface-plain: "Google Sans";
 }
+
+m-carousel::part(image) {
+    object-position: 50% var(--yoff, 50%);
+}

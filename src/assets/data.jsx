@@ -1,5 +1,7 @@
 import { icons } from "./icons";
+import dsc_0074 from "./photography/DSC_0074_web.jpg"
 import catPortraitImg from "./photography/DSC_0198_Web.png";
+import dsc_1423 from "./photography/DSC_1423_web.jpg"
 import treeImg from "./photography/DSC_4698 - Version Web.jpg";
 import moonImg from "./photography/Lune_CP 211119 (6) - Version Web.jpg";
 import snowImg from "./photography/winter_web.png";
@@ -28,10 +30,24 @@ export const photosCarousel = [
         src: catPortraitImg,
         title: "Yuli",
         description: "My cat posing, taken with 50mm lens at f/2 on Z5",
+        yoff: '45%',
     },
+    {
+        id: "fallTrees",
+        src: dsc_1423,
+        title: "Colorful Leaves",
+        description: "October colors on the Mont-Royal"
+    },
+    {
+        id: "athenaTornolia",
+        src: dsc_0074,
+        title: "Athena",
+        description: "Sculpture from the Torlonia exhibition",
+        yoff: '25%',
+    }
 ];
 
-export const homeHeroSlides = photosCarousel.slice(0,4);
+export const homeHeroSlides = photosCarousel;//.slice(0,5);
 
 export const navigationItems = [
     { id: "home", icon: icons.home, title: "Home" },
