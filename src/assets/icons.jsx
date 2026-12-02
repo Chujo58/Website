@@ -23,6 +23,9 @@ import reloadIconFilled from "@material-symbols/svg-400/outlined/refresh-fill.sv
 import shapeIcon from "@material-symbols/svg-400/outlined/shapes.svg?raw";
 import shapeIconFilled from "@material-symbols/svg-400/outlined/shapes-fill.svg?raw";
 
+import newTabIcon from "@material-symbols/svg-400/outlined/open_in_new.svg?raw";
+import newTabIconFilled from "@material-symbols/svg-400/outlined/open_in_new-fill.svg?raw";
+
 export const icons = {
     home: { outlined: homeIcon, filled: homeIconFilled },
     codeProject: { outlined: codeProjectIcon, filled: codeProjectIconFilled },
@@ -31,9 +34,10 @@ export const icons = {
     menu: { outlined: menuIcon, filled: menuIconFilled },
     close: { outlined: closeIcon, filled: closeIconFilled },
     camera: { outlined: cameraIcon, filled: cameraIconFilled },
-    edit: {outlined: editIcon, filled: editIconFilled},
-    shape: {outlined: shapeIcon, filled: shapeIconFilled},
+    edit: { outlined: editIcon, filled: editIconFilled },
+    shape: { outlined: shapeIcon, filled: shapeIconFilled },
     back: { outlined: backIcon, filled: backIconFilled },
     forward: { outlined: forwardIcon, filled: forwardIconFilled },
     reload: { outlined: reloadIcon, filled: reloadIconFilled },
+    newTab: { outlined: newTabIcon, filled: newTabIconFilled },
 };

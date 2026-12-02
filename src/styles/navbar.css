@@ -2,3 +2,72 @@
     --mtrl-sys-color-surface: transparent;
     --mtrl-sys-color-surface-container: transparent;
 }
+
+.navbar {
+    display: flex;
+    flex-direction: column;
+    align-items: center;
+    min-height: 100vh;
+    flex-shrink: 0;
+}
+
+.theme-mode-button {
+    z-index: 100;
+    margin-top: auto;
+    margin-bottom: 1.5rem;
+}
+
+.mobile-nav-toggle {
+    display: none;
+}
+
+@media (max-width: 1023px) {
+    .navbar {
+        position: fixed;
+        top: 0;
+        left: 0;
+        right: 0;
+        z-index: 50;
+        min-height: 3.5rem;
+        height: 3.5rem;
+        flex-direction: row;
+        justify-content: space-between;
+        align-items: center;
+    }
+
+    .mobile-nav-toggle {
+        display: block;
+        position: fixed;
+        top: 0.5rem;
+        left: 0.75rem;
+        z-index: 101;
+    }
+
+    .mobile-rail-header {
+        height: 3rem;
+    }
+
+    .mobile-rail-close {
+        position: fixed;
+        top: 0.5rem;
+        left: 0.75rem;
+        z-index: 1;
+    }
+
+    .mobile-navigation-rail {
+        position: fixed;
+        top: 0;
+        left: 0;
+        width: 0;
+        height: 0;
+        overflow: visible;
+    }
+
+    .theme-mode-button {
+        position: fixed;
+        top: 0.5rem;
+        right: 0.75rem;
+        margin: 0;
+        z-index: 101;
+    }
+}

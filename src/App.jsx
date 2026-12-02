@@ -3,6 +3,7 @@ import { Route, Routes, useLocation } from "react-router";
 
 import { routes } from "./assets/data.jsx";
 import { loaderTimeout } from "./assets/data.jsx";
+import Footer from "./components/Footer.jsx";
 import Loader from "./components/Loader";
 import { Navigation } from "./components/Navigation.jsx";
 import ContextMenu from "./components/SiteOptions.jsx";
@@ -41,6 +42,7 @@ export function App() {
                         <Route path={route.path} element={route.rootObject} />
                     ))}
                 </Routes>
+                <Footer/>
             </main>
         </div>
     );

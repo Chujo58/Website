@@ -6,6 +6,8 @@ import treeImg from "./photography/DSC_4698 - Version Web.jpg";
 import moonImg from "./photography/Lune_CP 211119 (6) - Version Web.jpg";
 import snowImg from "./photography/winter_web.png";
 
+import { MaterialDesign, Github } from '@thesvg/react';
+
 export const photosCarousel = [
     {
         id: "moon",
@@ -66,3 +68,13 @@ export const routes = [
 ];
 
 export const loaderTimeout = 1500;
+
+// Footer stuff
+export const footerLeftLinks = [
+    { id: "credits", path: "/credits", name: "Credits" }
+]
+export const footerRightLinks = [
+    { id: "m3", path: "m3.material.io", name: "Material Design 3", newTab: true, logo: <MaterialDesign/> },
+    { id: "github", path: "github.com", name: "GitHub", newTab: true, logo: <Github variant="mono"/> }
+]
+// export const footerText = "";
