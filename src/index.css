@@ -34,7 +34,9 @@
 .lava.ready { opacity: 1; }
 :root[data-theme-lava="off"] .lava.ready { opacity: 0; }
 
-::selection {
+::selection,
+input::selection,
+textarea::selection {
   background-color: var(--mtrl-sys-color-secondary-container);
   color: var(--mtrl-sys-color-secondary);
 }
