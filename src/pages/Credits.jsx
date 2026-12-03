@@ -96,16 +96,23 @@ export default function CreditsPage() {
     return (
         <>
             <h1>Credits</h1>
-            {credits.map((credit) => (
-                <Credit
-                    title={credit.title}
-                    link={credit.link}
-                    logo={credit.logo}
-                    backgroundOpacity={credit.opacity}
-                    align={credit.align}
-                >
-                    {credit.text}
-                </Credit>
+            {credits.map((section) => (
+                <>
+                    <h2>{section.name}</h2>
+                    <>
+                        {section.childObjects.map((credit) => (
+                            <Credit
+                                title={credit.title}
+                                link={credit.link}
+                                logo={credit.logo}
+                                backgroundOpacity={credit.opacity}
+                                align={credit.align}
+                            >
+                                {credit.text}
+                            </Credit>
+                        ))}
+                    </>
+                </>
             ))}
         </>
     );

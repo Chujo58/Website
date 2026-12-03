@@ -1,4 +1,4 @@
-import { Github, MaterialDesign, Npm } from "@thesvg/react";
+import { Github, GoogleFonts, MaterialDesign, Npm } from "@thesvg/react";
 
 import { icons } from "./icons";
 import dsc_0074 from "./photography/DSC_0074_web.jpg";
@@ -95,38 +95,171 @@ export const footerRightLinks = [
 // Credits stuff
 export const credits = [
     {
-        title: "md3.io",
-        link: "https://md3.io",
-        logo: <Npm variant="mono" className="credit-logo-overlay" />,
-        opacity: "100%",
-        text: (
-            <p>
-                md3.io is an independent material design library. They are not
-                affiliated with or endorsed by Google. Project development is
-                thanks to{" "}
-                <a
-                    href="https://floor.io"
-                    target="_blank"
-                    rel="noopener noreferrer"
-                >
-                    Floor IO
-                </a>
-                .
-            </p>
-        ),
-        align: "left",
+        name: "Site Design",
+        childObjects: [
+            {
+                title: "md3.io",
+                link: "https://md3.io",
+                logo: <Npm variant="mono" className="credit-logo-overlay" />,
+                opacity: "100%",
+                text: (
+                    <p>
+                        md3.io is an independent material design library. They
+                        are not affiliated with or endorsed by Google. Project
+                        development is thanks to{" "}
+                        <a
+                            href="https://floor.io"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Floor IO
+                        </a>
+                        .
+                    </p>
+                ),
+                align: "left",
+            },
+            {
+                title: "Material Design 3",
+                link: "https://m3.material.io/",
+                logo: (
+                    <MaterialDesign
+                        variant="mono"
+                        className="credit-logo-overlay"
+                    />
+                ),
+                opacity: "0%",
+                text: (
+                    <p>
+                        Material Design 3 is Google’s open-source design system
+                        for building beautiful, usable products. Material Design
+                        is a trademark of Google.
+                    </p>
+                ),
+                align: "right",
+            },
+            {
+                title: "Kiite Shell Website",
+                link: "https://kiite-org.github.io/site/",
+                logo: <Github variant="mono" className="credit-logo-overlay" />,
+                opacity: "50%",
+                text: (
+                    <p>
+                        The M3 shapes lava lamp background comes from the Kiite
+                        Shell website. The original code was slightly modified
+                        to account for dynamic color changes without needing a
+                        full reload of the shapes, keeping the animation alive
+                        while changing colors. Code is credit of{" "}
+                        <a href="https://github.com/dim-ghub" target="_blank">
+                            DiM
+                        </a>
+                        .
+                    </p>
+                ),
+                align: "left",
+            },
+        ],
     },
     {
-        title: "Material Design 3",
-        link: "https://m3.material.io/",
-        logo: <MaterialDesign variant="mono" className="credit-logo-overlay" />,
-        opacity: "0%",
-        text: (
-            <p>
-                Material Design 3 is Google’s open-source design system for
-                building beautiful, usable products.
-            </p>
-        ),
-        align: "right",
+        name: "Fonts",
+        childObjects: [
+            {
+                title: "Google Sans",
+                link: "https://github.com/googlefonts/googlesans",
+                logo: <GoogleFonts variant="mono" className="credit-logo-overlay"/>,
+                opacity: '75%',
+                text: (
+                    <p>
+                        Google Sans, the site's text and headings. Copyright
+                        2025 The Google Sans Project Authors (
+                        <a
+                            href="https://github.com/googlefonts/googlesans"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            googlefonts/googlesans
+                        </a>
+                        ), licensed under the SIL Open Font License 1.1 (
+                        <a
+                            href="/fonts/GoogleSans.txt"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            license
+                        </a>
+                        ).
+                    </p>
+                ),
+            },
+        ],
+    },
+    {
+        name: "Icons & Logos",
+        childObjects: [
+            {
+                title: "theSVG",
+                link: "https://github.com/glincker/thesvg",
+                logo: <Npm variant="mono" className="credit-logo-overlay" />,
+                opacity: "100%",
+                text: (
+                    <p>
+                        The React SVG components used for brand marks come from{" "}
+                        <a
+                            href="https://github.com/glincker/thesvg"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            @thesvg/react
+                        </a>
+                        , which is licensed under the{" "}
+                        <a
+                            href="https://opensource.org/license/mit/"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            MIT License
+                        </a>
+                        . The GitHub, Google Fonts, npm, and Material Design
+                        marks shown here are components from this package.
+                        Those names and marks are trademarks of their
+                        respective owners.
+                    </p>
+                ),
+                align: "left",
+            },
+            {
+                title: "Material Symbols",
+                link: "https://github.com/google/material-design-icons",
+                logo: (
+                    <MaterialDesign
+                        variant="mono"
+                        className="credit-logo-overlay"
+                    />
+                ),
+                opacity: "50%",
+                text: (
+                    <p>
+                        Interface icons are Material Symbols by Google (
+                        <a
+                            href="https://github.com/google/material-design-icons"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            google/material-design-icons
+                        </a>
+                        ), licensed under the{" "}
+                        <a
+                            href="https://www.apache.org/licenses/LICENSE-2.0"
+                            target="_blank"
+                            rel="noopener noreferrer"
+                        >
+                            Apache License 2.0
+                        </a>
+                        .
+                    </p>
+                ),
+                align: "right",
+            },
+        ],
     },
 ];
