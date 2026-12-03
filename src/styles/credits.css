@@ -15,8 +15,16 @@
 .credit-block {
     display: flex;
     flex-direction: row;
-    background: color-mix(in srgb, var(--mtrl-sys-color-primary-container) var(--opacity), transparent);
-    color: var(--mtrl-sys-color-on-primary-container);
+    background: color-mix(
+        in srgb,
+        var(--mtrl-sys-color-primary-container) var(--opacity),
+        var(--mtrl-sys-color-surface-container)
+    );
+    color: color-mix(
+        in srgb,
+        var(--mtrl-sys-color-on-primary-container) var(--opacity),
+        var(--mtrl-sys-color-on-surface)
+    );
     padding: 1rem;
     margin: 0.5rem 0;
     border-radius: var(--mtrl-sys-shape-corner-medium);
@@ -33,6 +41,11 @@
     aspect-ratio: 1;
     margin-right: 0.75rem;
     align-self: center;
+}
+
+.credit-block-right .credit-logo-block {
+    margin-right: 0;
+    margin-left: 0.75rem;
 }
 
 .credit-logo-base {
@@ -55,6 +68,8 @@
 .credit-block-content {
     display: flex;
     flex-direction: column;
+    flex: 1;
+    min-width: 0;
 }
 
 .credit-block-title {

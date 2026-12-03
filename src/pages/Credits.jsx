@@ -3,11 +3,12 @@
 
 import "../styles/credits.css";
 
-import { MaterialDesign } from "@thesvg/react";
+// import { MaterialDesign, Npm } from "@thesvg/react";
 import { useState } from "react";
 
 import { SHAPES } from "../assets/shape-paths";
 import { AutoFitSvg } from "../utils/svg";
+import { credits } from "../assets/data";
 
 const shapeValues = [
     SHAPES.Square,
@@ -49,7 +50,7 @@ function Credit({
 
     return (
         <div
-            className="credit-block"
+            className={`credit-block${align === "right" ? " credit-block-right" : ""}`}
             style={{ "--opacity": backgroundOpacity }}
         >
             {align === "left" && (
@@ -63,11 +64,7 @@ function Credit({
             )}
             <div className="credit-block-content">
                 <h4 className="credit-block-title">
-                    <a
-                        href={link}
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
+                    <a href={link} target="_blank" rel="noopener noreferrer">
                         {title}
                         <svg
                             className=""
@@ -79,6 +76,7 @@ function Credit({
                     </a>
                 </h4>
                 {children}
+                {/* <p>{children}</p> */}
             </div>
             {align === "right" && (
                 <div className="credit-logo-block">
@@ -98,39 +96,17 @@ export default function CreditsPage() {
     return (
         <>
             <h1>Credits</h1>
-            {/* <Credit
-                title="test"
-                logo={<Github className="credit-logo-overlay" />}
-                link="https://github.com"
-                backgroundOpacity='100%'
-            >
-                fjelakfjleakjflefakj
-            </Credit> */}
-            <Credit
-                title="md3.io"
-                link="https://md3.io/"
-                logo={
-                    <MaterialDesign
-                        variant="mono"
-                        className="credit-logo-overlay"
-                    />
-                }
-                backgroundOpacity="100%"
-            >
-                <p>
-                    md3.io is an independent material design library. They are
-                    not affiliated with or endorsed by Google. Project
-                    development is thanks to{" "}
-                    <a
-                        href="https://floor.io"
-                        target="_blank"
-                        rel="noopener noreferrer"
-                    >
-                        Floor IO
-                    </a>
-                    .
-                </p>
-            </Credit>
+            {credits.map((credit) => (
+                <Credit
+                    title={credit.title}
+                    link={credit.link}
+                    logo={credit.logo}
+                    backgroundOpacity={credit.opacity}
+                    align={credit.align}
+                >
+                    {credit.text}
+                </Credit>
+            ))}
         </>
     );
 }

@@ -1,4 +1,4 @@
-import { Github, MaterialDesign } from "@thesvg/react";
+import { Github, MaterialDesign, Npm } from "@thesvg/react";
 
 import { icons } from "./icons";
 import dsc_0074 from "./photography/DSC_0074_web.jpg";
@@ -91,4 +91,42 @@ export const footerRightLinks = [
         logo: <Github variant="mono" />,
     },
 ];
-// export const footerText = "";
+
+// Credits stuff
+export const credits = [
+    {
+        title: "md3.io",
+        link: "https://md3.io",
+        logo: <Npm variant="mono" className="credit-logo-overlay" />,
+        opacity: "100%",
+        text: (
+            <p>
+                md3.io is an independent material design library. They are not
+                affiliated with or endorsed by Google. Project development is
+                thanks to{" "}
+                <a
+                    href="https://floor.io"
+                    target="_blank"
+                    rel="noopener noreferrer"
+                >
+                    Floor IO
+                </a>
+                .
+            </p>
+        ),
+        align: "left",
+    },
+    {
+        title: "Material Design 3",
+        link: "https://m3.material.io/",
+        logo: <MaterialDesign variant="mono" className="credit-logo-overlay" />,
+        opacity: "0%",
+        text: (
+            <p>
+                Material Design 3 is Google’s open-source design system for
+                building beautiful, usable products.
+            </p>
+        ),
+        align: "right",
+    },
+];
