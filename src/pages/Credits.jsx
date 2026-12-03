@@ -63,7 +63,7 @@ function Credit({
                 </div>
             )}
             <div className="credit-block-content">
-                <h4 className="credit-block-title">
+                <h4 className="card-title credit-block-title">
                     <a href={link} target="_blank" rel="noopener noreferrer">
                         {title}
                         <svg
@@ -75,7 +75,7 @@ function Credit({
                         </svg>{" "}
                     </a>
                 </h4>
-                {children}
+                <div className="card-desc">{children}</div>
                 {/* <p>{children}</p> */}
             </div>
             {align === "right" && (
@@ -95,10 +95,10 @@ function Credit({
 export default function CreditsPage() {
     return (
         <>
-            <h1>Credits</h1>
+            <h1 className="display hero">Credits</h1>
             {credits.map((section) => (
                 <>
-                    <h2>{section.name}</h2>
+                    <h2 className="section">{section.name}</h2>
                     <>
                         {section.childObjects.map((credit) => (
                             <Credit

@@ -25,18 +25,25 @@
 }
 
 .project-page-header > m-card::part(header-title){
+    font-family: var(--site-display-font);
+    font-weight: 700;
+    font-stretch: 112%;
     font-size: clamp(2.25rem, 5vw, 6rem);
-    line-height: 1.1;
+    letter-spacing: -0.02em;
+    line-height: 1.05;
+    text-wrap: balance;
     white-space: normal;
     overflow-wrap: anywhere;
 }
 
 .project-page-header > m-card::part(header-subtitle) {
+    font-family: var(--site-body-font);
     font-size: 1.35rem;
     line-height: 2rem;
 }
 
 .project-page-header > m-card::part(content) {
+    font-family: var(--site-body-font);
     font-size: 1.25rem;
     line-height: 2rem;
 }
