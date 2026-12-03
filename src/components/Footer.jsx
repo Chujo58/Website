@@ -1,8 +1,11 @@
 import "../styles/footer.css";
 
+import { useNavigate } from "react-router";
+
 import { footerLeftLinks, footerRightLinks } from "../assets/data";
 
 export default function Footer() {
+    const navigate = useNavigate();
     const lastUpdated = new Intl.DateTimeFormat(undefined, {
         dateStyle: "long",
     }).format(new Date(import.meta.env.VITE_SITE_LAST_UPDATED));
@@ -12,7 +15,14 @@ export default function Footer() {
             <div className="site-footer-links">
                 <span className="site-footer-link-item">
                     {footerLeftLinks.map((link) => (
-                        <a href={link.path} key={link.id}>
+                        <a
+                            href={link.path}
+                            key={link.id}
+                            onClick={(event) => {
+                                event.preventDefault();
+                                navigate(link.path);
+                            }}
+                        >
                             {link.name}
                         </a>
                     ))}
