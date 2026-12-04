@@ -36,9 +36,11 @@
 
 ::selection,
 input::selection,
-textarea::selection {
+textarea::selection,
+:is(h1, h2, h3, h4, h5, h6)::selection {
     background-color: var(--mtrl-sys-color-secondary-container);
     color: var(--mtrl-sys-color-secondary);
+    -webkit-text-fill-color: var(--mtrl-sys-color-secondary);
 }
 
 body {

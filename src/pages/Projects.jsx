@@ -1,20 +1,16 @@
-import { C, Python } from "@thesvg/react";
+import { Python } from "@thesvg/react";
 import { Button, Card } from "material/react";
 import screenshot from "../assets/images/screenie_git.png";
 import "../styles/projects.css";
 
 import { icons } from "../assets/icons";
-import ZoomWrapper from "../components/ScaleWrapper";
 
 export default function ProjectsPage() {
     return (
         <div className="project-page-header">
-            <Card
-                variant="elevated"
-                headline="Coding Projects"
-                subhead="From GitHub"
-                style={{ margin: "0 0.5rem 0.5rem" }}
-            >
+            <Card variant="elevated" style={{ margin: "0 0.5rem 0.5rem" }}>
+                <span slot="headline">Coding Projects</span>
+                <span slot="subhead">From GitHub</span>
                 This page features the coding projects I've contributed to.
                 Projects are open-source codebases in a variety of languages.
                 Some are simple Python{" "}

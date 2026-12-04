@@ -30,10 +30,16 @@
     font-stretch: 112%;
     font-size: clamp(2.25rem, 5vw, 6rem);
     letter-spacing: -0.02em;
-    line-height: 1.05;
+    line-height: 1.15;
     text-wrap: balance;
     white-space: normal;
     overflow-wrap: anywhere;
+    overflow: visible;
+    text-overflow: clip;
+}
+
+.project-page-header > m-card:first-child::part(header-text) {
+    overflow: visible;
 }
 
 .project-page-header > m-card::part(header-subtitle) {

@@ -28,17 +28,17 @@ export const photosCarousel = [
         description: "Sunset and snow",
     },
     {
+        id: "fallTrees",
+        src: dsc_1423,
+        title: "Colorful Leaves",
+        description: "October colors on the Mont-Royal",
+    },
+    {
         id: "portraitCat",
         src: catPortraitImg,
         title: "Yuli",
         description: "My cat posing",
         yoff: "45%",
-    },
-    {
-        id: "fallTrees",
-        src: dsc_1423,
-        title: "Colorful Leaves",
-        description: "October colors on the Mont-Royal",
     },
     {
         id: "athenaTornolia",
@@ -49,7 +49,7 @@ export const photosCarousel = [
     },
 ];
 
-export const homeHeroSlides = photosCarousel; //.slice(0,5);
+export const homeHeroSlides = photosCarousel.slice(0,4);
 
 export const navigationItems = [
     { id: "home", icon: icons.home, title: "Home" },
@@ -166,8 +166,13 @@ export const credits = [
             {
                 title: "Google Sans",
                 link: "https://github.com/googlefonts/googlesans",
-                logo: <GoogleFonts variant="mono" className="credit-logo-overlay"/>,
-                opacity: '75%',
+                logo: (
+                    <GoogleFonts
+                        variant="mono"
+                        className="credit-logo-overlay"
+                    />
+                ),
+                opacity: "75%",
                 text: (
                     <p>
                         Google Sans, the site's text and headings. Copyright
@@ -220,9 +225,9 @@ export const credits = [
                             MIT License
                         </a>
                         . The GitHub, Google Fonts, npm, and Material Design
-                        marks shown here are components from this package.
-                        Those names and marks are trademarks of their
-                        respective owners.
+                        marks shown here are components from this package. Those
+                        names and marks are trademarks of their respective
+                        owners.
                     </p>
                 ),
                 align: "left",
