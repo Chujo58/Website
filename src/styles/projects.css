@@ -26,13 +26,6 @@
     height: auto;
 }
 
-.project-github-fab {
-    position: absolute;
-    right: 1rem;
-    bottom: 1rem;
-    z-index: 1;
-}
-
 .project-page-header > m-card::part(card) {
     height: 100%;
 }

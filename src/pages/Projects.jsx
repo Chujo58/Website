@@ -1,25 +1,13 @@
 import "../styles/projects.css";
 
 import { Python } from "@thesvg/react";
-import { Card, ExtendedFab } from "material/react";
-import { useLayoutEffect, useRef, useState } from "react";
+import { Card } from "material/react";
 
 import { icons } from "../assets/icons";
 import screenshot from "../assets/images/screenie_git.png";
+import HoverExtendedFab from "../components/HoverExtendedFab";
 
 export default function ProjectsPage() {
-    const githubFabRef = useRef(null);
-    const [fabHovered, setFabHovered] = useState(false);
-    const [fabFocused, setFabFocused] = useState(false);
-
-    useLayoutEffect(() => {
-        if (fabHovered || fabFocused) {
-            githubFabRef.current?.expand();
-        } else {
-            githubFabRef.current?.collapse();
-        }
-    }, [fabHovered, fabFocused]);
-
     return (
         <div className="project-page-header">
             <Card variant="elevated" style={{ margin: "0 0.5rem" }}>
@@ -48,16 +36,10 @@ export default function ProjectsPage() {
             </Card>
             <div className="project-image-panel">
                 <img src={screenshot} alt="Screenshot of my GitHub projects" />
-                <ExtendedFab
-                    ref={githubFabRef}
-                    className="project-github-fab"
+                <HoverExtendedFab
                     icon={icons.newTab.outlined}
                     variant="primary"
                     ariaLabel="Open GitHub profile in a new tab"
-                    onPointerEnter={() => setFabHovered(true)}
-                    onPointerLeave={() => setFabHovered(false)}
-                    onFocus={() => setFabFocused(true)}
-                    onBlur={() => setFabFocused(false)}
                     onClick={() =>
                         window.open(
                             "https://github.com/Chujo58",
@@ -67,7 +49,7 @@ export default function ProjectsPage() {
                     }
                 >
                     Open on GitHub
-                </ExtendedFab>
+                </HoverExtendedFab>
             </div>
         </div>
     );
