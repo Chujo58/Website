@@ -1,14 +1,28 @@
-import { Python } from "@thesvg/react";
-import { Button, Card } from "material/react";
-import screenshot from "../assets/images/screenie_git.png";
 import "../styles/projects.css";
 
+import { Python } from "@thesvg/react";
+import { Card, ExtendedFab } from "material/react";
+import { useLayoutEffect, useRef, useState } from "react";
+
 import { icons } from "../assets/icons";
+import screenshot from "../assets/images/screenie_git.png";
 
 export default function ProjectsPage() {
+    const githubFabRef = useRef(null);
+    const [fabHovered, setFabHovered] = useState(false);
+    const [fabFocused, setFabFocused] = useState(false);
+
+    useLayoutEffect(() => {
+        if (fabHovered || fabFocused) {
+            githubFabRef.current?.expand();
+        } else {
+            githubFabRef.current?.collapse();
+        }
+    }, [fabHovered, fabFocused]);
+
     return (
         <div className="project-page-header">
-            <Card variant="elevated" style={{ margin: "0 0.5rem 0.5rem" }}>
+            <Card variant="elevated" style={{ margin: "0 0.5rem" }}>
                 <span slot="headline">Coding Projects</span>
                 <span slot="subhead">From GitHub</span>
                 This page features the coding projects I've contributed to.
@@ -32,12 +46,18 @@ export default function ProjectsPage() {
                 webapps, command lines interfaces and others. Feel free to
                 explore or reach out for more explanations.
             </Card>
-            <Card variant="elevated" style={{ margin: "0 0.5rem 0.5rem" }}>
-                <img src={screenshot} slot="media"></img>
-                <Button
+            <div className="project-image-panel">
+                <img src={screenshot} alt="Screenshot of my GitHub projects" />
+                <ExtendedFab
+                    ref={githubFabRef}
+                    className="project-github-fab"
                     icon={icons.newTab.outlined}
-                    variant="filled"
-                    slot="actions"
+                    variant="primary"
+                    ariaLabel="Open GitHub profile in a new tab"
+                    onPointerEnter={() => setFabHovered(true)}
+                    onPointerLeave={() => setFabHovered(false)}
+                    onFocus={() => setFabFocused(true)}
+                    onBlur={() => setFabFocused(false)}
                     onClick={() =>
                         window.open(
                             "https://github.com/Chujo58",
@@ -47,8 +67,8 @@ export default function ProjectsPage() {
                     }
                 >
                     Open on GitHub
-                </Button>
-            </Card>
+                </ExtendedFab>
+            </div>
         </div>
     );
 }
