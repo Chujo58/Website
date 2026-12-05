@@ -2,6 +2,7 @@
 // one on the left one on the right alternating (should be picked randomly)
 
 import "../styles/credits.css";
+import "../styles/shapes.css";
 
 // import { MaterialDesign, Npm } from "@thesvg/react";
 import { useState } from "react";

@@ -69,7 +69,7 @@ export const routes = [
     { path: "/credits", rootObject: <CreditsPage />, navId: "credits" },
 ];
 
-export const loaderTimeout = 1500;
+export const loaderTimeout = 500;
 
 // Footer stuff
 export const footerLeftLinks = [

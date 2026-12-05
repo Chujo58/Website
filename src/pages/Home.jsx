@@ -1,12 +1,15 @@
 import { HeroCarousel } from "../components/PhotoCarousel";
+import AboutMe from "../components/ShortAboutMe";
 
 function HomePage() {
-  return (
-    // Header with name and some details about me
-    <HeroCarousel/>
-    // Button to go to photos' page
-    // List of the projects in Cards.
-  )
+    return (
+        // Header with name and some details about me
+        <>
+            <AboutMe />
+            <HeroCarousel />
+        </>
+        // List of the projects in Cards.
+    );
 }
 
 export default HomePage;

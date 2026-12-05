@@ -1,0 +1,67 @@
+.hero-about-me {
+    display: flex;
+    align-items: center;
+    gap: clamp(2rem, 5vw, 4rem);
+    padding: 0 3rem;
+}
+
+@media (max-width: 1023px) {
+    .hero-about-me {
+        padding: 0;
+    }
+}
+
+.hero-about-me > div {
+    flex: 1 1 0;
+    min-width: 0;
+}
+
+.hero-about-me h1.hero {
+    font-size: clamp(2.5rem, 12.5cqi, 7.5rem);
+}
+
+.hero-about-me-copy {
+    font-size: clamp(1.125rem, 2.2cqi, 1.5rem);
+    line-height: 1.3;
+    margin-top: 2rem;
+}
+
+.pfp-block {
+    position: relative;
+    display: grid;
+    place-items: center;
+    width: 100%;
+    max-width: 32rem;
+    aspect-ratio: 1;
+}
+
+.pfp-bg {
+    fill: var(--mtrl-sys-color-primary-container);
+    display: block;
+    position: absolute;
+    inset: 0;
+    margin: auto;
+    z-index: 1;
+}
+
+.pfp-image {
+    position: relative;
+    z-index: 2;
+    display: block;
+    width: 65%;
+    height: auto;
+    clip-path: url(#pfp-clip);
+}
+
+@media (max-width: 48rem) {
+    .hero-about-me {
+        flex-direction: column;
+        align-items: stretch;
+    }
+
+    .pfp-block {
+        flex: none;
+        width: min(100%, 28rem);
+        align-self: center;
+    }
+}

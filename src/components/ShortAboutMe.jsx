@@ -1,0 +1,47 @@
+import "../styles/home.css";
+
+import photo from "../assets/ely_music.jpg";
+import { SHAPES } from "../assets/shape-paths";
+import { AutoFitClipSvg, AutoFitSvg } from "../utils/svg";
+
+// H1 with the hi my name is  then paragraph with the details ish and on the right the softburst + 9-side cookie with my picture?
+export default function AboutMe() {
+    return (
+        <div className="hero-about-me">
+            <div>
+                <h1 className="display hero">
+                    Hi there! I'm{" "}
+                    <span
+                        style={{
+                            fontStyle: "italic",
+                            color: "var(--mtrl-sys-color-primary)",
+                        }}
+                    >
+                        Chloé Legué
+                    </span>
+                </h1>
+                <p className="hero-about-me-copy">
+                    I'm a Master student in astrophysics at McGill University. I
+                    study Fast Radio bursts, super bright flashes of radio light
+                    coming from a galaxy far far away...
+                </p>
+            </div>
+            <div className="pfp-block">
+                <AutoFitSvg
+                    d={SHAPES.SoftBurst}
+                    className="m3-shape-spin pfp-bg"
+                    style={{ width: "75%", maxWidth: "none", height: "auto" }}
+                ></AutoFitSvg>
+                <AutoFitClipSvg
+                    id="pfp-clip"
+                    d={SHAPES.Cookie9Sided}
+                />
+                <img
+                    src={photo}
+                    alt="Portrait of Chloé"
+                    className="pfp-image"
+                />
+            </div>
+        </div>
+    );
+}

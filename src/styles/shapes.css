@@ -1,0 +1,5 @@
+.m3-shape-spin {
+    transform-box:fill-box;transform-origin:center;animation:spin 40s linear infinite
+}
+
+@keyframes spin{to{transform:rotate(360deg)}}
